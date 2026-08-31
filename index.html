@@ -108,12 +108,49 @@ function revealS(){tone(460,.08,'triangle',.05);tone(620,.08,'triangle',.04,.07)
 function correctS(){tone(523,.12);tone(659,.12,'sine',.07,.12);tone(784,.2,'sine',.08,.24)}
 function wrongS(){tone(240,.14,'sawtooth',.03);tone(190,.16,'sawtooth',.025,.11)}
 function winS(){[523,659,784,1046].forEach((f,i)=>tone(f,.22,'sine',.07,i*.14))}
-function toggleSound(){soundOn=!soundOn;document.getElementById('soundBtn').textContent=soundOn?'🔊 الصوت يعمل':'🔇 الصوت متوقف';if(soundOn)clickS()}
+async function toggleSound(){
+  soundOn = !soundOn;
+
+  const btn = document.getElementById('soundBtn');
+
+  if(soundOn){
+    try{
+      const c = ctx();
+
+      if(c.state === 'suspended'){
+        await c.resume();
+      }
+
+      btn.textContent = '🔊 الصوت يعمل';
+      clickS();
+
+    }catch(e){
+      btn.textContent = '🔊 الصوت يعمل';
+    }
+
+  }else{
+    btn.textContent = '🔇 الصوت متوقف';
+  }
+}
 function update(){document.getElementById('score').textContent=score;document.getElementById('level').textContent=completed+'/3'}
 function buildTiles(n){const box=document.getElementById('tiles'+n);box.innerHTML='';for(let i=0;i<6;i++){const b=document.createElement('button');b.className='tile';b.textContent=i+1;b.onclick=()=>{if(b.classList.contains('gone'))return;b.classList.add('gone');revealed[n]++;score+=2;update();revealS();const left=6-revealed[n];document.getElementById('count'+n).textContent=left?`باقي ${left} بطاقات`:'ظهرت الصورة كاملة ✨';document.getElementById('p'+n).style.width=((revealed[n]/6)*100)+'%';if(left===0)document.getElementById('q'+n).classList.add('show')};box.appendChild(b)}}
 buildTiles(1);buildTiles(2);
 function go(n){clickS();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
-function startGame(){ctx();winS();go(2)}
+async function startGame(){
+  try{
+    const c = ctx();
+
+    if(c.state === 'suspended'){
+      await c.resume();
+    }
+
+    winS();
+    go(2);
+
+  }catch(e){
+    go(2);
+  }
+}
 function answer(n,ok){const fb=document.getElementById('fb'+n);if(ok){score+=20;completed++;update();correctS();fb.textContent='أحسنت! إجابة صحيحة 🎉 +20 نقطة';fb.className='feedback good';document.getElementById('fact'+n).classList.add('show');document.getElementById('next'+n).classList.add('show');document.querySelectorAll('#q'+n+' .answer').forEach(b=>b.disabled=true)}else{score=Math.max(0,score-3);update();wrongS();fb.textContent='قريب جدًا! جرّب مرة أخرى 🌷';fb.className='feedback bad'}}
 function pick(el){if(el.classList.contains('matched'))return;if(!selected){if(!el.classList.contains('landmark')){wrongS();document.getElementById('matchFb').textContent='اختر المعلم أولًا 🕋';return}selected=el;el.classList.add('selected');clickS();document.getElementById('matchFb').textContent='ممتاز! الآن اختر المدينة المناسبة';return}if(el.classList.contains('landmark')){selected.classList.remove('selected');selected=el;el.classList.add('selected');clickS();return}if(el.dataset.key===selected.dataset.key){el.classList.add('matched');selected.classList.remove('selected');selected.classList.add('matched');selected=null;matched++;score+=15;update();correctS();document.getElementById('matchFb').textContent='مطابقة صحيحة! 🎉 +15 نقطة';if(matched===2){completed++;update();document.getElementById('finishBtn').classList.add('show');winS()}}else{score=Math.max(0,score-3);update();wrongS();document.getElementById('matchFb').textContent='ليست هذه المدينة... حاول مرة أخرى 💪'}}
 function finishGame(){document.getElementById('finalScore').textContent=score;winS();go(5)}
