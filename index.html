@@ -2,158 +2,230 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>رحلة إلى معالم وطني المقدسة</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>معالم مقدسة في وطني</title>
 <style>
-:root{--ink:#17364a;--green:#2f8f73;--yellow:#fff1b8}
+:root{--green:#187a59;--ink:#17364a;--bg:#f6fbff;--line:#dce9ef;--pink:#f8ddea;--yellow:#fff0b8;--mint:#dff3e5;--blue:#dceefa}
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fffdf8,#f7fbff);min-height:100vh}
-.app{max-width:1100px;margin:auto;padding:18px}
-.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.brand{font-size:clamp(20px,3vw,30px);font-weight:900;color:#176a50}
-.pill{background:#fff;border:2px solid #e8ecef;border-radius:999px;padding:9px 14px;font-weight:900}
-.screen{display:none}.screen.active{display:block}
-.card{background:#fff;border:2px solid #edf1f3;border-radius:30px;padding:clamp(18px,4vw,40px);text-align:center;box-shadow:0 16px 35px rgba(20,55,74,.14)}
-h1{font-size:clamp(34px,6vw,64px);color:#176a50;margin:8px 0}
-h2{font-size:clamp(28px,4vw,44px);color:#176a50;margin:8px 0}
-.lead{font-size:clamp(19px,2.6vw,27px);line-height:1.8;max-width:780px;margin:8px auto}
-.btn{border:0;border-radius:20px;padding:15px 24px;font-size:21px;font-weight:900;background:var(--green);color:#fff;cursor:pointer;box-shadow:0 10px 20px rgba(47,143,115,.25)}
-.btn.big{font-size:25px;padding:18px 30px}
-.reveal{position:relative;max-width:850px;aspect-ratio:16/9;margin:18px auto;border-radius:26px;overflow:hidden;border:5px solid #fff;box-shadow:0 12px 28px rgba(0,0,0,.14);background:#eef4f7}
-.reveal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:5px;padding:5px}
-.tile{border:0;cursor:pointer;font-size:42px;font-weight:900;color:#35586b;background:linear-gradient(145deg,#f8dfea,#e0f2fb);transition:.3s}
-.tile:nth-child(2n){background:linear-gradient(145deg,#e4f6eb,#fff0bb)}
-.tile.gone{opacity:0;transform:scale(.75) rotate(5deg);pointer-events:none}
-.counter{font-size:19px;font-weight:900;color:#587181}
-.question{display:none;margin-top:18px}.question.show{display:block}
-.answers{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:14px}
-.answer{min-width:220px;border:3px solid #dde5e9;background:#fff;border-radius:20px;padding:14px 18px;font-size:21px;font-weight:900;cursor:pointer;color:#264a5e}
-.feedback{min-height:42px;font-size:24px;font-weight:900;margin-top:10px}.good{color:#1a8b60}.bad{color:#c44d61}
-.fact{display:none;max-width:760px;margin:12px auto;padding:15px 18px;border-radius:18px;background:#eef9f4;border:2px dashed #75bda2;font-size:21px;line-height:1.8;font-weight:900}.fact.show{display:block}
-.next{display:none;margin-top:16px}.next.show{display:block}
-.progress{height:14px;background:#e9edf0;border-radius:99px;overflow:hidden;max-width:780px;margin:14px auto}.bar{height:100%;width:0;background:linear-gradient(90deg,#5ec89c,#65a8df);transition:.35s}
-.matchGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:850px;margin:20px auto}
-.matchCard{background:#fff;border:3px solid #e3e8ec;border-radius:22px;padding:18px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:22px;font-weight:900;cursor:pointer}.matchCard.selected{border-color:#f2b84d;background:#fff9e8}.matchCard.matched{border-color:#5dbc92;background:#effbf5;pointer-events:none}
-.icon{font-size:56px}.finalScore{display:inline-block;background:var(--yellow);border-radius:24px;padding:14px 22px;font-size:25px;font-weight:900;margin:10px 0}
-.soundBtn{border:2px solid #e5eaee;background:#fff;border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer}
-@media(max-width:700px){.matchGrid{grid-template-columns:1fr}.answers{flex-direction:column}.answer{width:100%}}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#fffdf8,#f3faff);color:var(--ink);min-height:100vh}
+.app{max-width:1120px;margin:auto;padding:22px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.brand{font-size:clamp(24px,3vw,38px);font-weight:900;color:var(--green)}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:#fff;border:2px solid var(--line);border-radius:999px;padding:9px 15px;font-weight:900;box-shadow:0 4px 12px #17364a0c}
+.card{background:#fff;border:2px solid #e4eef2;border-radius:30px;padding:clamp(18px,4vw,38px);box-shadow:0 16px 40px #17364a12;text-align:center}
+h1{color:var(--green);font-size:clamp(30px,5vw,52px);margin:5px 0 12px}
+.lead{font-size:clamp(18px,2.4vw,27px);line-height:1.8;margin:8px auto 20px;max-width:850px}
+.btn{border:0;border-radius:18px;padding:14px 24px;font-size:21px;font-weight:900;cursor:pointer;background:var(--green);color:white;box-shadow:0 8px 18px #187a5930}
+.btn:active{transform:scale(.98)}
+.hidden{display:none!important}
+.gamegrid{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:start}
+.qbox{border:2px solid var(--line);border-radius:24px;padding:20px;background:#fff}
+.qcount{display:inline-block;background:var(--yellow);padding:8px 14px;border-radius:999px;font-weight:900;margin-bottom:12px}
+.question{font-size:clamp(22px,3vw,31px);font-weight:900;line-height:1.6;margin:8px 0 18px}
+.answers{display:grid;gap:12px}
+.answer{border:2px solid #d8e6eb;background:white;border-radius:18px;padding:15px;font-size:21px;font-weight:900;cursor:pointer;color:var(--ink)}
+.answer:hover{background:#f7fbfc}.answer.good{background:#e3f6e9;border-color:#65b47c}.answer.bad{background:#ffe8eb;border-color:#e78996}
+.feedback{min-height:42px;font-size:21px;font-weight:900;margin-top:12px}
+.photoWrap{position:relative;overflow:hidden;border-radius:25px;border:5px solid white;box-shadow:0 12px 28px #17364a20;background:#edf4f6;aspect-ratio:16/10}
+.photoWrap img{width:100%;height:100%;object-fit:cover;display:block}
+.covers{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.cover{display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;border:1px solid #ffffffaa;transition:.65s ease;opacity:1}
+.cover:nth-child(1){background:linear-gradient(135deg,#fff2b9,#eef7d8)}
+.cover:nth-child(2){background:linear-gradient(135deg,#f8ddea,#e9e2fa)}
+.cover:nth-child(3){background:linear-gradient(135deg,#dff3e5,#fff0c9)}
+.cover:nth-child(4){background:linear-gradient(135deg,#dceefa,#f8ddea)}
+.cover.open{opacity:0;transform:scale(.92);pointer-events:none}
+.progress{height:14px;background:#edf2f4;border-radius:999px;overflow:hidden;margin:15px 0 22px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#58c795,#67aee8);transition:.45s}
+.discovery{padding:20px;border-radius:24px;background:linear-gradient(135deg,#f3fbf5,#fff8d8);font-size:24px;line-height:1.8;font-weight:900}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:15px;max-width:780px;margin:20px auto}
+.match button{min-height:90px;border:2px solid var(--line);border-radius:20px;background:#fff;font-size:21px;font-weight:900;color:var(--ink)}
+.match button.selected{outline:4px solid #7ccdb1;background:#effbf5}
+.spark{position:fixed;pointer-events:none;font-size:30px;animation:fly 1s ease-out forwards}
+@keyframes fly{to{transform:translateY(-130px) rotate(35deg);opacity:0}}
+@media(max-width:780px){.gamegrid{grid-template-columns:1fr}.app{padding:12px}.card{border-radius:22px;padding:18px}.match{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <div class="app">
-<div class="top">
-<div class="brand">🇸🇦 معالم مقدسة في وطني</div>
-<div><span class="pill">⭐ النقاط: <span id="score">0</span></span> <span class="pill">🏆 الإنجاز: <span id="level">0/3</span></span> <button class="soundBtn" id="soundBtn" onclick="toggleSound()">🔊 الصوت يعمل</button></div>
+ <div class="top">
+  <div class="brand">🇸🇦 معالم مقدسة في وطني</div>
+  <div class="stats">
+   <span class="pill">⭐ النقاط: <b id="score">0</b></span>
+   <span class="pill">🏆 الإنجاز: <b id="level">0/3</b></span>
+   <button class="pill" id="soundBtn" onclick="toggleSound()">🔊 الصوت يعمل</button>
+  </div>
+ </div>
+
+ <section class="card" id="intro">
+  <div style="font-size:64px">🗺️✨</div>
+  <h1>رحلة اكتشاف جديدة!</h1>
+  <p class="lead">سنراجع ما تعلّمناه عن وطننا. كل إجابة صحيحة ستفتح جزءًا من صورة مخفية. هل تستطيعون اكتشاف المعلم المقدس؟</p>
+  <button class="btn" onclick="startGame()">ابدأ التحدي 🚀</button>
+ </section>
+
+ <section class="card hidden" id="stage1">
+  <h1>التحدي الأول: ماذا تذكرون؟ 🔎</h1>
+  <p class="lead">أجيبوا عن أسئلة نشاطنا السابق، وكل إجابة صحيحة تكشف جزءًا من الصورة.</p>
+  <div class="progress"><div class="bar" id="bar1"></div></div>
+  <div class="gamegrid">
+   <div class="qbox">
+    <div class="qcount" id="count1"></div>
+    <div class="question" id="question1"></div>
+    <div class="answers" id="answers1"></div>
+    <div class="feedback" id="feedback1"></div>
+   </div>
+   <div>
+    <div class="photoWrap">
+     <img src="makkah.JPG" alt="المسجد الحرام في مكة المكرمة">
+     <div class="covers" id="covers1"><div class="cover">؟</div><div class="cover">؟</div><div class="cover">؟</div><div class="cover">؟</div></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="card hidden" id="discover1">
+  <div style="font-size:64px">🎉🕋</div>
+  <h1>أحسنتم! اكتشفتم المعلم الأول</h1>
+  <div class="discovery">هذا هو <b>المسجد الحرام</b> في <b>مكة المكرمة</b>، وهو من المعالم المقدسة في وطننا.</div>
+  <br><button class="btn" onclick="startStage2()">إلى التحدي الثاني ✨</button>
+ </section>
+
+ <section class="card hidden" id="stage2">
+  <h1>التحدي الثاني: اكتشفوا المعلم المقدس 🌟</h1>
+  <p class="lead">هذه المرة سنستخدم ما اكتشفناه للتعرّف على معلم مقدس آخر في وطننا.</p>
+  <div class="progress"><div class="bar" id="bar2"></div></div>
+  <div class="gamegrid">
+   <div class="qbox">
+    <div class="qcount" id="count2"></div>
+    <div class="question" id="question2"></div>
+    <div class="answers" id="answers2"></div>
+    <div class="feedback" id="feedback2"></div>
+   </div>
+   <div>
+    <div class="photoWrap">
+     <img src="madinah.JPG" alt="المسجد النبوي في المدينة المنورة">
+     <div class="covers" id="covers2"><div class="cover">★</div><div class="cover">★</div><div class="cover">★</div><div class="cover">★</div></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="card hidden" id="discover2">
+  <div style="font-size:64px">🎊🕌</div>
+  <h1>رائع! اكتشفتم المعلم الثاني</h1>
+  <div class="discovery">هذا هو <b>المسجد النبوي</b> في <b>المدينة المنورة</b>. والآن بقي تحدٍّ صغير لنثبت ما تعلمناه!</div>
+  <br><button class="btn" onclick="startMatch()">تحدي المطابقة 🧩</button>
+ </section>
+
+ <section class="card hidden" id="stage3">
+  <h1>التحدي الأخير: صِل المكان باسمه 🧩</h1>
+  <p class="lead">اختاروا بطاقة من كل جهة لتكوين زوج صحيح.</p>
+  <div class="match">
+   <button data-key="makkah" onclick="pick(this)">🕋 المسجد الحرام</button>
+   <button data-key="madinah" onclick="pick(this)">📍 المدينة المنورة</button>
+   <button data-key="madinah" onclick="pick(this)">🕌 المسجد النبوي</button>
+   <button data-key="makkah" onclick="pick(this)">📍 مكة المكرمة</button>
+  </div>
+  <div class="feedback" id="matchFeedback"></div>
+ </section>
+
+ <section class="card hidden" id="final">
+  <div style="font-size:70px">🏆⭐🎉</div>
+  <h1>أبطال معالم وطني!</h1>
+  <p class="lead">أحسنتم! راجعتم معلومات نشاطنا السابق، واكتشفتم المسجد الحرام والمسجد النبوي، وأكملتم التحديات بنجاح.</p>
+  <div class="discovery">مجموع النقاط: <span id="finalScore">0</span> ⭐</div>
+  <br><button class="btn" onclick="location.reload()">العبوا من جديد 🔄</button>
+ </section>
 </div>
 
-<section class="screen active" id="s1"><div class="card">
-<div style="font-size:66px">🕋 🕌</div>
-<h1>رحلة إلى معالم وطني المقدسة</h1>
-<p class="lead">جاهزون للتحدي؟ سنكشف الصور الحقيقية، نجيب، ونجمع النجوم حتى نصل إلى كأس الإنجاز!</p>
-<button class="btn big" onclick="startGame()">ابدأ التحدي! 🚀</button>
-</div></section>
-
-<section class="screen" id="s2"><div class="card">
-<h2>التحدي الأول: من خلف البطاقات؟ 🔍</h2>
-<p class="lead">اكشف البطاقات واحدة واحدة، وحاول أن تعرف المكان.</p>
-<div class="progress"><div class="bar" id="p1"></div></div>
-<div class="reveal"><img src="makkah.JPG" alt="المسجد الحرام في مكة المكرمة"><div class="tiles" id="tiles1"></div></div>
-<div class="counter" id="count1">باقي 6 بطاقات</div>
-<div class="question" id="q1"><div style="font-size:27px;font-weight:900">🎯 ما هذا المكان؟</div>
-<div class="answers"><button class="answer" onclick="answer(1,true)">🕋 المسجد الحرام</button><button class="answer" onclick="answer(1,false)">🕌 المسجد النبوي</button></div>
-<div class="feedback" id="fb1"></div><div class="fact" id="fact1">أحسنتم! هذا <strong>المسجد الحرام</strong>، ويوجد في <strong>مكة المكرمة</strong>.</div>
-<div class="next" id="next1"><button class="btn" onclick="go(3)">التحدي التالي ➜</button></div></div>
-</div></section>
-
-<section class="screen" id="s3"><div class="card">
-<h2>التحدي الثاني: اكشف المعلم 🕌</h2>
-<p class="lead">ركّزوا جيدًا في الصورة الثانية.</p>
-<div class="progress"><div class="bar" id="p2"></div></div>
-<div class="reveal"><img src="madinah.JPG" alt="المسجد النبوي في المدينة المنورة"><div class="tiles" id="tiles2"></div></div>
-<div class="counter" id="count2">باقي 6 بطاقات</div>
-<div class="question" id="q2"><div style="font-size:27px;font-weight:900">🎯 ما هذا المكان؟</div>
-<div class="answers"><button class="answer" onclick="answer(2,false)">🕋 المسجد الحرام</button><button class="answer" onclick="answer(2,true)">🕌 المسجد النبوي</button></div>
-<div class="feedback" id="fb2"></div><div class="fact" id="fact2">رائع! هذا <strong>المسجد النبوي</strong>، ويوجد في <strong>المدينة المنورة</strong>.</div>
-<div class="next" id="next2"><button class="btn" onclick="go(4)">إلى التحدي النهائي 🧩</button></div></div>
-</div></section>
-
-<section class="screen" id="s4"><div class="card">
-<h2>التحدي النهائي: طابق المعلم بمدينته 🧩</h2>
-<p class="lead">اختر المعلم أولًا، ثم اختر المدينة المناسبة له.</p>
-<div class="matchGrid">
-<div class="matchCard landmark" data-key="makkah" onclick="pick(this)"><div class="icon">🕋</div><div>المسجد الحرام</div></div>
-<div class="matchCard landmark" data-key="madinah" onclick="pick(this)"><div class="icon">🕌</div><div>المسجد النبوي</div></div>
-<div class="matchCard city" data-key="madinah" onclick="pick(this)"><div class="icon">📍</div><div>المدينة المنورة</div></div>
-<div class="matchCard city" data-key="makkah" onclick="pick(this)"><div class="icon">📍</div><div>مكة المكرمة</div></div>
-</div><div class="feedback" id="matchFb"></div><div class="next" id="finishBtn"><button class="btn big" onclick="finishGame()">أظهر النتيجة 🏆</button></div>
-</div></section>
-
-<section class="screen" id="s5"><div class="card">
-<div style="font-size:54px">🎉 ⭐ 🏆 ⭐ 🎉</div>
-<h1>أبطال المعالم المقدسة!</h1>
-<p class="lead">أحسنتم! تعرّفتم على المسجد الحرام في مكة المكرمة، والمسجد النبوي في المدينة المنورة.</p>
-<div class="finalScore">مجموع النقاط: <span id="finalScore">0</span> ⭐</div>
-<p class="lead" style="font-weight:900;color:#26765b">معالم مقدسة نعتز بها في وطننا 🇸🇦</p>
-<button class="btn big" onclick="restart()">العب من جديد 🔄</button>
-</div></section>
-</div>
+<audio id="correctAudio" src="correct.wav" preload="auto"></audio>
+<audio id="wrongAudio" src="wrong.wav" preload="auto"></audio>
+<audio id="revealAudio" src="reveal.wav" preload="auto"></audio>
+<audio id="winAudio" src="win.wav" preload="auto"></audio>
 
 <script>
-let revealed={1:0,2:0},score=0,completed=0,matched=0,selected=null,soundOn=true,audioCtx=null;
-function ctx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx}
-function tone(freq,dur=.12,type='sine',vol=.07,delay=0){if(!soundOn)return;const c=ctx(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.0001,c.currentTime+delay);g.gain.exponentialRampToValueAtTime(vol,c.currentTime+delay+.01);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+delay+dur);o.connect(g);g.connect(c.destination);o.start(c.currentTime+delay);o.stop(c.currentTime+delay+dur+.03)}
-function clickS(){tone(620,.07,'sine',.05)}
-function revealS(){tone(460,.08,'triangle',.05);tone(620,.08,'triangle',.04,.07)}
-function correctS(){tone(523,.12);tone(659,.12,'sine',.07,.12);tone(784,.2,'sine',.08,.24)}
-function wrongS(){tone(240,.14,'sawtooth',.03);tone(190,.16,'sawtooth',.025,.11)}
-function winS(){[523,659,784,1046].forEach((f,i)=>tone(f,.22,'sine',.07,i*.14))}
-async function toggleSound(){
-  soundOn = !soundOn;
+let score=0, soundOn=true, q1=0, q2=0, selected=null, pairs=0;
 
-  const btn = document.getElementById('soundBtn');
+const reviewQuestions=[
+ {q:"ما وطننا؟ 🇸🇦", a:["المملكة العربية السعودية","الكويت"], c:0},
+ {q:"ما لون علم المملكة العربية السعودية؟", a:["الأخضر","البنفسجي"], c:0},
+ {q:"من هو خادم الحرمين الشريفين؟", a:["الأمير محمد بن سلمان","الملك سلمان بن عبدالعزيز"], c:1},
+ {q:"من هو ولي العهد؟", a:["الملك سلمان بن عبدالعزيز","الأمير محمد بن سلمان"], c:1}
+];
+const sacredQuestions=[
+ {q:"المسجد الحرام الذي اكتشفناه يقع في أي مدينة؟",a:["مكة المكرمة","المدينة المنورة"],c:0},
+ {q:"أي صورة نحاول اكتشافها الآن؟",a:["معلم مقدس آخر في وطني","سيارة"],c:0},
+ {q:"هل المعالم المقدسة جزء مهم من وطننا؟",a:["نعم","لا"],c:0},
+ {q:"هل أنتم مستعدون لكشف الصورة كاملة؟ 🌟",a:["نعم!","ليس بعد"],c:0}
+];
 
-  if(soundOn){
-    try{
-      const c = ctx();
-
-      if(c.state === 'suspended'){
-        await c.resume();
-      }
-
-      btn.textContent = '🔊 الصوت يعمل';
-      clickS();
-
-    }catch(e){
-      btn.textContent = '🔊 الصوت يعمل';
-    }
-
-  }else{
-    btn.textContent = '🔇 الصوت متوقف';
-  }
+function playSound(id){
+ if(!soundOn)return;
+ const a=document.getElementById(id);
+ if(!a)return;
+ try{
+   a.pause();
+   a.currentTime=0;
+   const p=a.play();
+   if(p && p.catch) p.catch(()=>{});
+ }catch(e){}
 }
-function update(){document.getElementById('score').textContent=score;document.getElementById('level').textContent=completed+'/3'}
-function buildTiles(n){const box=document.getElementById('tiles'+n);box.innerHTML='';for(let i=0;i<6;i++){const b=document.createElement('button');b.className='tile';b.textContent=i+1;b.onclick=()=>{if(b.classList.contains('gone'))return;b.classList.add('gone');revealed[n]++;score+=2;update();revealS();const left=6-revealed[n];document.getElementById('count'+n).textContent=left?`باقي ${left} بطاقات`:'ظهرت الصورة كاملة ✨';document.getElementById('p'+n).style.width=((revealed[n]/6)*100)+'%';if(left===0)document.getElementById('q'+n).classList.add('show')};box.appendChild(b)}}
-buildTiles(1);buildTiles(2);
-function go(n){clickS();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
-async function startGame(){
-  try{
-    const c = ctx();
-
-    if(c.state === 'suspended'){
-      await c.resume();
-    }
-
-    winS();
-    go(2);
-
-  }catch(e){
-    go(2);
-  }
+function clickSound(){playSound("revealAudio")}
+function goodSound(){playSound("correctAudio")}
+function wrongSound(){playSound("wrongAudio")}
+function winSound(){playSound("winAudio")}
+function toggleSound(){
+ soundOn=!soundOn;
+ document.getElementById("soundBtn").textContent=soundOn?"🔊 الصوت يعمل":"🔇 الصوت متوقف";
+ if(soundOn) playSound("revealAudio");
 }
-function answer(n,ok){const fb=document.getElementById('fb'+n);if(ok){score+=20;completed++;update();correctS();fb.textContent='أحسنت! إجابة صحيحة 🎉 +20 نقطة';fb.className='feedback good';document.getElementById('fact'+n).classList.add('show');document.getElementById('next'+n).classList.add('show');document.querySelectorAll('#q'+n+' .answer').forEach(b=>b.disabled=true)}else{score=Math.max(0,score-3);update();wrongS();fb.textContent='قريب جدًا! جرّب مرة أخرى 🌷';fb.className='feedback bad'}}
-function pick(el){if(el.classList.contains('matched'))return;if(!selected){if(!el.classList.contains('landmark')){wrongS();document.getElementById('matchFb').textContent='اختر المعلم أولًا 🕋';return}selected=el;el.classList.add('selected');clickS();document.getElementById('matchFb').textContent='ممتاز! الآن اختر المدينة المناسبة';return}if(el.classList.contains('landmark')){selected.classList.remove('selected');selected=el;el.classList.add('selected');clickS();return}if(el.dataset.key===selected.dataset.key){el.classList.add('matched');selected.classList.remove('selected');selected.classList.add('matched');selected=null;matched++;score+=15;update();correctS();document.getElementById('matchFb').textContent='مطابقة صحيحة! 🎉 +15 نقطة';if(matched===2){completed++;update();document.getElementById('finishBtn').classList.add('show');winS()}}else{score=Math.max(0,score-3);update();wrongS();document.getElementById('matchFb').textContent='ليست هذه المدينة... حاول مرة أخرى 💪'}}
-function finishGame(){document.getElementById('finalScore').textContent=score;winS();go(5)}
-function restart(){revealed={1:0,2:0};score=0;completed=0;matched=0;selected=null;update();buildTiles(1);buildTiles(2);['q1','q2'].forEach(id=>document.getElementById(id).classList.remove('show'));['fact1','fact2','next1','next2','finishBtn'].forEach(id=>document.getElementById(id).classList.remove('show'));document.querySelectorAll('.matchCard').forEach(c=>c.classList.remove('selected','matched'));document.querySelectorAll('.answer').forEach(b=>b.disabled=false);document.getElementById('count1').textContent='باقي 6 بطاقات';document.getElementById('count2').textContent='باقي 6 بطاقات';document.getElementById('p1').style.width='0';document.getElementById('p2').style.width='0';go(1)}
+function show(id){document.querySelectorAll("section.card").forEach(x=>x.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
+function update(){document.getElementById("score").textContent=score}
+function spark(){for(let i=0;i<10;i++){let s=document.createElement("div");s.className="spark";s.textContent=["⭐","✨","💚"][i%3];s.style.left=(30+Math.random()*40)+"vw";s.style.top=(45+Math.random()*20)+"vh";document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}}
+function startGame(){clickSound();show("stage1");render(1)}
+function render(stage){
+ let arr=stage===1?reviewQuestions:sacredQuestions, idx=stage===1?q1:q2;
+ document.getElementById("count"+stage).textContent=`السؤال ${idx+1} من 4`;
+ document.getElementById("question"+stage).textContent=arr[idx].q;
+ let box=document.getElementById("answers"+stage);box.innerHTML="";
+ arr[idx].a.forEach((txt,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=txt;b.onclick=()=>answer(stage,i,b);box.appendChild(b)});
+ document.getElementById("feedback"+stage).textContent="";
+}
+function answer(stage,choice,btn){
+ const arr=stage===1?reviewQuestions:sacredQuestions, idx=stage===1?q1:q2, item=arr[idx];
+ document.querySelectorAll("#answers"+stage+" .answer").forEach(b=>b.disabled=true);
+ if(choice===item.c){
+  btn.classList.add("good");score+=10;update();goodSound();spark();
+  document.getElementById("feedback"+stage).textContent="أحسنتم! إجابة صحيحة ⭐ انكشف جزء من الصورة!";
+  document.querySelectorAll("#covers"+stage+" .cover")[idx].classList.add("open");
+  document.getElementById("bar"+stage).style.width=((idx+1)*25)+"%";
+  setTimeout(()=>{
+   if(stage===1){q1++; if(q1<4)render(1); else {document.getElementById("level").textContent="1/3";winSound();show("discover1")}}
+   else {q2++; if(q2<4)render(2); else {document.getElementById("level").textContent="2/3";winSound();show("discover2")}}
+  },1100);
+ } else {
+  btn.classList.add("bad");wrongSound();
+  document.getElementById("feedback"+stage).textContent="محاولة جميلة 🌷 فكّروا مرة أخرى!";
+  setTimeout(()=>{document.querySelectorAll("#answers"+stage+" .answer").forEach(b=>{b.disabled=false;b.classList.remove("bad")});document.getElementById("feedback"+stage).textContent=""},900)
+ }
+}
+function startStage2(){clickSound();show("stage2");render(2)}
+function startMatch(){clickSound();show("stage3")}
+function pick(btn){
+ clickSound();
+ if(btn.disabled)return;
+ if(!selected){selected=btn;btn.classList.add("selected");return}
+ if(selected===btn)return;
+ if(selected.dataset.key===btn.dataset.key){
+  goodSound();spark();selected.disabled=true;btn.disabled=true;selected.classList.remove("selected");selected.style.background="#e3f6e9";btn.style.background="#e3f6e9";pairs++;score+=15;update();selected=null;
+  document.getElementById("matchFeedback").textContent="ممتاز! زوج صحيح ⭐";
+  if(pairs===2)setTimeout(()=>{document.getElementById("level").textContent="3/3";document.getElementById("finalScore").textContent=score;winSound();show("final")},900)
+ }else{
+  wrongSound();let old=selected;old.classList.remove("selected");selected=null;document.getElementById("matchFeedback").textContent="قريبون جدًا 🌷 جرّبوا زوجًا آخر.";
+ }
+}
 </script>
-</body></html>
+</body>
+</html>
